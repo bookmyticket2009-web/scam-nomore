@@ -23,17 +23,15 @@ export default function ReportActions({
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState("");
 
-  const id = scanId;
-
   const checkSavedStatus = useCallback(async () => {
-    if (!id) {
+    if (!scanId) {
       setChecking(false);
       return;
     }
 
     try {
       const res = await fetch(
-        `/api/reports?scan_id=${encodeURIComponent(id)}`,
+        `/api/reports?scan_id=${encodeURIComponent(scanId)}`,
         { cache: "no-store" }
       );
 
@@ -49,13 +47,15 @@ export default function ReportActions({
     } finally {
       setChecking(false);
     }
-  }, [id]);
+  }, [scanId]);
 
   useEffect(() => {
     checkSavedStatus();
   }, [checkSavedStatus]);
 
-  if (!id) return null;
+  if (!scanId) return null;
+
+  const reportId: string = scanId;
 
   async function toggle() {
     if (busy || checking) return;
@@ -65,14 +65,12 @@ export default function ReportActions({
 
     setBusy(true);
     setMessage("");
-
-    // Optimistic update: update the button immediately.
     setSaved(nextSaved);
 
     try {
       const res = await fetch(
         previousSaved
-          ? `/api/reports?scan_id=${encodeURIComponent(id)}`
+          ? `/api/reports?scan_id=${encodeURIComponent(reportId)}`
           : "/api/reports",
         {
           method: previousSaved ? "DELETE" : "POST",
@@ -82,7 +80,9 @@ export default function ReportActions({
           ...(previousSaved
             ? {}
             : {
-                body: JSON.stringify({ scan_id: id }),
+                body: JSON.stringify({
+                  scan_id: reportId,
+                }),
               }),
         }
       );
@@ -95,11 +95,10 @@ export default function ReportActions({
 
       setSaved(Boolean(data.saved));
 
-      // Notify the Saved Reports page to refresh its list.
       window.dispatchEvent(
         new CustomEvent("saved-reports-updated", {
           detail: {
-            scanId: id,
+            scanId: reportId,
             saved: Boolean(data.saved),
             report: data.report ?? null,
           },
@@ -112,7 +111,6 @@ export default function ReportActions({
           : "Report removed from saved reports."
       );
     } catch (error) {
-      // Roll back if the server rejects the operation.
       setSaved(previousSaved);
 
       setMessage(
@@ -138,7 +136,7 @@ export default function ReportActions({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          scan_id: id,
+          scan_id: reportId,
           rating: value,
           comment,
         }),
@@ -170,7 +168,6 @@ export default function ReportActions({
           <p className="text-sm font-semibold">
             Keep this report?
           </p>
-
           <p className="mt-1 text-xs text-slate-500">
             Save it to your account for later.
           </p>
