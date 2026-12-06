@@ -2,149 +2,288 @@
 
 **Think Before You Click. Scam No More.**
 
-Scam No More is an AI-assisted scam-risk checker for suspicious messages, emails, links, fake offers, and social-engineering attempts. It explains warning signs and recommends safer next steps.
+Scam No More is an AI-powered scam detection platform designed to help people identify suspicious messages, phishing emails, fraudulent links, fake offers and social-engineering attempts.
 
-> AI assessments are not proof. The checker can make mistakes and must not be treated as a guarantee that content is safe or malicious.
+It analyzes submitted content, highlights warning signs, explains potential risks and recommends safer next steps.
 
-## Technology
+> **Important:** AI detection is not a guarantee. Results can contain false positives and false negatives. Always verify suspicious requests independently.
 
-- Next.js 15, React 19, TypeScript and Tailwind CSS
-- Supabase Auth, PostgreSQL and Row Level Security
-- Google Gemini (default) or NVIDIA AI (optional)
-- Chrome extension
-
-The original Python scanner and connector are retained under `legacy/` for reference; the active web API is implemented with Next.js route handlers.
+---
 
 ## Features
 
-- Email/password signup and login.
-- Google OAuth sign-in (one-click after provider setup).
-- Email confirmation and password reset/recovery.
-- Protected personal dashboard with total scan count, recent high-risk count, saved-report count and account verification status.
-- AI-powered content analysis (Gemini by default, NVIDIA optional) with risk score, confidence, explanation, warning signs, tactics and recommended actions.
-- Private scan history. A scan is only reported as successful after Supabase confirms it was saved; save failures return an actionable error instead of silently losing the report.
-- Save/unsave reports and browse the Saved Reports library.
-- Submit correct/incorrect feedback with an optional comment.
-- Account settings for display name, email change and password change.
-- Chrome extension using a Supabase access token and the deployed API.
-- Row Level Security policies for scans, saved reports, feedback and profiles.
+- **AI Scam Detection** — Analyze suspicious messages, emails, links and offers.
+- **Risk Assessment** — Receive a risk score, confidence estimate and explanation.
+- **Warning Signs** — Understand suspicious language and social-engineering tactics.
+- **Recommended Actions** — Get practical safety recommendations.
+- **User Accounts** — Email/password authentication and Google OAuth.
+- **Personal Dashboard** — View scan statistics and recent activity.
+- **Scan History** — Store and review previous scan reports.
+- **Saved Reports** — Save important reports for later.
+- **Feedback System** — Submit feedback on detection results.
+- **Chrome Extension** — Analyze selected webpage text.
+- **Cross-Platform Direction** — Web, Windows, Android and planned additional platforms.
 
-## GitHub repository setup
+## Technology Stack
 
-1. Create a new **public** repository on GitHub named `scam-no-more`.
-2. Upload the contents of this project folder (the folder containing `package.json`) to the repository root. Do not upload `.env.local`, `node_modules`, `.next`, or any API keys.
-3. In GitHub, open **Settings → General** and confirm the repository visibility you want.
-4. Add a license only after choosing the terms you want others to use the project under. Without a license, public visibility does not grant permission to reuse, modify, or distribute the code.
-5. GitHub Actions will run type-checking and a production build on pushes and pull requests to `main` or `master`. The workflow uses placeholder environment values and does not call the AI provider.
+| Component | Technology |
+|---|---|
+| Frontend | Next.js 15, React 19, TypeScript |
+| Styling | Tailwind CSS |
+| Authentication | Supabase Auth |
+| Database | Supabase PostgreSQL |
+| Database Security | Row Level Security |
+| AI Detection | Google Gemini |
+| Optional AI Provider | NVIDIA AI |
+| Desktop Framework | Tauri 2 |
+| Browser Extension | Chrome Extension |
+| Hosting | Vercel |
+| CI/CD | GitHub Actions |
 
-### Publish from Windows PowerShell
+---
 
-Run these commands from the project folder after creating the empty GitHub repository. Replace the URL with your own repository URL.
+## Live Application
 
-```powershell
-git init
-git add .
-git status
-git commit -m "Initial public release: Scam No More 2.3.0"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/scam-no-more.git
-git push -u origin main
+**Website:** https://scam-nomore.vercel.app/
+
+**GitHub Repository:** https://github.com/bookmyticket2009-web/scam-nomore
+
+## Platform Downloads
+
+Visit the official releases page:
+
+**https://scam-nomore.vercel.app/releases**
+
+| Platform | Package | Status |
+|---|---|---|
+| Windows | `.exe` | Available |
+| Android | `.apk` | Available |
+| Linux | `.AppImage`, `.deb` | Build in progress |
+| macOS | `.dmg` | Paused |
+| iOS | `.ipa` | Planned |
+| Chrome | Extension ZIP | Not yet published |
+
+**Platform notes:**
+
+- The current Windows executable is a standalone application build, not a conventional installer.
+- Android APK availability does not imply Google Play Store publication.
+- Linux packages will be listed once the GitHub Actions build succeeds and the artifacts are published.
+- macOS development is currently paused.
+- iOS distribution requires Apple's supported signing and distribution process.
+
+Only use the releases page for published downloads.
+
+---
+
+## Installation and Local Development
+
+### Requirements
+
+- Node.js 20.9 or newer
+- npm
+- Git
+- A Supabase project
+- An AI provider API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/bookmyticket2009-web/scam-nomore.git
+cd scam-nomore
 ```
 
-Review `git status` before committing. If a secret is ever committed, removing it in a later commit is not enough: rotate/revoke it immediately and clean the Git history.
+### 2. Install dependencies
 
-## 1. Install
+```bash
+npm install
+```
 
-Requirements: Node.js 20.9+ and npm.
+### 3. Configure environment variables
+
+Create your local environment file:
+
+**Windows PowerShell**
 
 ```powershell
-npm install
 Copy-Item .env.example .env.local
 ```
 
-Set these values in `.env.local`:
-
-- `NVIDIA_API_KEY`: your NVIDIA API key (server only).
-- `NVIDIA_MODEL`: `nvidia/nemotron-3.5-lightning-30b-a3b`.
-- `NVIDIA_TIMEOUT`: timeout in milliseconds; capped at 55000 to fit the serverless route timeout.
-- `NEXT_PUBLIC_SUPABASE_URL`: Project URL.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: paste your `sb_publishable_...` key here. The variable name is retained for compatibility with the current Supabase SSR client.
-- `NEXT_PUBLIC_APP_URL`: `http://localhost:3000` locally; production URL on Vercel.
-
-This version does **not** use the Supabase `sb_secret_...` key. Do not add it to browser code or expose it. Never commit `.env.local`.
-
-## 2. Set up Supabase
-
-1. Open Supabase Dashboard -> SQL Editor.
-2. Run the complete `supabase/schema.sql` file. It creates the scans, saved_reports, report_feedback and profiles tables with Row Level Security.
-3. Open Authentication -> URL Configuration. Set the local Site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback` to Redirect URLs.
-4. Under Authentication -> Providers, enable Email.
-5. To enable one-click Google sign-in, open Authentication -> Sign In / Providers -> Google and switch it ON. Add the OAuth Client ID and Client Secret from Google Cloud Console, then save. In Google Cloud Console -> APIs & Services -> Credentials, create an OAuth Client ID of type Web application. Add `http://localhost:3000` as an Authorized JavaScript origin. Add the exact Supabase callback URL shown on the Google provider settings page (usually `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`) as an Authorized redirect URI. Paste the Google Client ID and Client Secret into Supabase and save. The app's `/auth/callback` is the post-login destination; Google's redirect URI must be the Supabase callback URL.
-6. For production, add your Vercel domain and `https://YOUR-DOMAIN/auth/callback` to Supabase Redirect URLs and update `NEXT_PUBLIC_APP_URL` in Vercel.
-
-Email confirmation is controlled by Supabase Auth settings. The signup screen displays a confirmation notice when confirmation is required. Forgot password sends a recovery email; the reset page lets the user set a new password.
-
-## 3. Run locally
-
-```powershell
-npm run dev
-```
-
-Open http://localhost:3000, create an account, confirm the email if required, and sign in. Visit `/dashboard`, `/saved` and `/settings`.
-
-## 4. Deploy to Vercel
-
-1. Push the project to GitHub and import it into Vercel.
-2. Add the environment variables from `.env.local` in Vercel Project Settings -> Environment Variables.
-3. Set `NEXT_PUBLIC_APP_URL` to your production domain.
-4. Deploy and add the production callback URL in Supabase Auth URL Configuration.
-5. Redeploy after changing environment variables.
-
-The original Python HTTPServer cannot be deployed unchanged to Vercel. `/app/api/analyze/route.ts` is the Vercel-compatible API route. The original Python server is preserved under `legacy/`.
-
-## 5. Chrome extension
-
-1. Edit `extension/config.js` and set `SCAM_NO_MORE_API` to your deployed Vercel origin (without a trailing slash).
-2. Open `chrome://extensions`, enable Developer mode, choose Load unpacked and select `extension/`.
-3. Sign in to the website, open Dashboard and copy the extension access token.
-4. Paste the token into the extension's account connection area and save.
-
-The token is a temporary Supabase access token. Anyone holding it can act as the account until it expires. Never share it; refresh it when needed.
-
-## Notes and limitations
-
-The Gemini and NVIDIA requests are capped at 55 seconds. The API route has a 60-second maximum duration and returns a clear timeout response rather than hanging indefinitely. If you still see a timeout locally, try a shorter sample message and check the terminal output for provider quota or network errors.
-
-- Extension scanning reads selected webpage text or pasted text; it does not silently inspect all pages or intercept Android SMS.
-- Google Messages for Web can be used by selecting message text in the browser. Native Android SMS integration needs a separate Android app and explicit SMS permissions.
-- Submitted URLs are assessed as text; this version does not fetch websites, follow redirects or query a commercial threat-intelligence feed.
-- Pasted email content is assessed; full headers and attachments are not inspected.
-- AI results are indicators, not proof. No AI scam checker can be guaranteed 100% precise. Accuracy depends on available evidence and changing attacker tactics. This release analyzes submitted text; it does not verify sender identity, fetch URLs, follow redirects, inspect attachments or query a live threat-intelligence database. It may produce false positives and false negatives. Never enter passwords, OTPs, payment information or other secrets into the scanner.
-- Account deletion and admin moderation are not included in this release.
-
-
-## AI provider configuration
-
-The scanner uses Google Gemini by default. Create an API key in Google AI Studio and add it to `.env.local`. The API route uses a bounded 55-second request timeout and returns a clear timeout/quota/authentication error:
+Configure the required values:
 
 ```env
 AI_PROVIDER=gemini
-GEMINI_API_KEY=your_google_ai_studio_api_key
+GEMINI_API_KEY=your_api_key
 GEMINI_MODEL=gemini-3.5-flash
 GEMINI_TIMEOUT_MS=55000
+
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-To use the existing NVIDIA integration instead, set `AI_PROVIDER=nvidia` and configure `NVIDIA_API_KEY` and `NVIDIA_MODEL`. Keep all provider keys on the server; never prefix them with `NEXT_PUBLIC_`. Restart the development server after changing environment variables.
+For the optional NVIDIA provider, configure its API key and model according to the project's environment configuration.
 
+**Security:** Never commit `.env.local`, API keys, passwords or private credentials to GitHub. Keep AI provider keys server-side.
 
-## Report persistence troubleshooting
+### 4. Configure Supabase
 
-Every successful analysis must be inserted into `public.scans` before the API returns a successful report. If Supabase rejects the insert, the API now returns `REPORT_SAVE_FAILED` rather than showing an apparently successful but unsaved report. In Supabase Dashboard -> SQL Editor, run the complete current `supabase/schema.sql` file. Confirm the signed-in user is used for the request and that the `scans` table has RLS enabled with the included select and insert policies. Check the browser Network response and the Next.js terminal for the underlying Supabase error. Do not disable RLS to work around this.
+1. Open your Supabase project.
+2. Navigate to SQL Editor.
+3. Run the complete `supabase/schema.sql` file.
+4. Enable the required authentication providers.
+5. Configure your application URLs and OAuth redirect URLs.
+6. Verify that Row Level Security policies are enabled.
 
-## Accuracy and limitations
+Do not disable Row Level Security to resolve permission errors.
 
-The project does not claim 100% detection accuracy. The model prompt requires evidence-based explanations, conservative scoring and explicit uncertainty when sender identity, link destination or external reputation cannot be checked. For stronger detection, future work should add safe URL expansion and redirect analysis, reputable threat-intelligence feeds, email-header authentication checks (SPF/DKIM/DMARC), domain-age and certificate signals, attachment sandboxing, multilingual evaluation datasets, human-reviewed test sets, and ongoing false-positive/false-negative measurement. These capabilities must be implemented and validated before describing the scanner as highly accurate.
+### 5. Start the application
 
-## Roadmap: desktop and mobile releases (planned, not included in this web release)
+```bash
+npm run dev
+```
 
-After the core web application and detection pipeline are complete, the project roadmap includes: Windows `.exe` installer, Android `.apk`, macOS application, iOS application, and Linux packages. These are future deliverables, not current build outputs. Each platform will require its own packaging, signing, permissions, privacy review, compatibility testing and release process. iOS distribution will use Apple's supported app distribution process rather than an APK.
+Open:
+
+http://localhost:3000
+
+---
+
+## Production Deployment
+
+Scam No More uses Vercel for its Next.js application.
+
+1. Import the GitHub repository into Vercel.
+2. Configure the required environment variables.
+3. Connect the Supabase project.
+4. Configure the production authentication callback URLs.
+5. Deploy the application.
+
+Production URL:
+
+https://scam-nomore.vercel.app/
+
+The desktop application currently connects to the hosted production application. Users do not need a Vercel account or access to the Vercel dashboard.
+
+---
+
+## Desktop and Mobile Build System
+
+The project uses Tauri 2 for native application packaging.
+
+### Windows
+
+Build the Windows application:
+
+```powershell
+npx tauri build
+```
+
+To compile without generating installers:
+
+```powershell
+npx tauri build --no-bundle
+```
+
+### Android
+
+Initialize Android support if it has not already been initialized:
+
+```powershell
+npx tauri android init
+```
+
+Build the APK:
+
+```powershell
+npx tauri android build --apk
+```
+
+### Linux
+
+Linux AppImage and DEB builds are handled through GitHub Actions.
+
+The Linux workflow builds:
+
+- AppImage
+- Debian package (`.deb`)
+
+Check the GitHub Actions workflow results before publishing these packages.
+
+### macOS and iOS
+
+macOS development is currently paused.
+
+iOS remains a future target. Native iOS distribution requires Apple signing and provisioning.
+
+---
+
+## GitHub Actions
+
+The repository uses GitHub Actions for automated checks and platform builds.
+
+Workflows include:
+
+- Application type-checking.
+- Production build verification.
+- Linux application packaging.
+
+Workflow dependencies are managed separately from npm dependencies using the GitHub Actions workflow lockfile.
+
+The npm dependency lockfile is `package-lock.json`.
+
+---
+
+## Security and Privacy
+
+Scam No More is designed to provide security awareness and scam-risk assessment.
+
+Important limitations:
+
+- AI results are not guaranteed to be correct.
+- Never submit passwords, OTPs, payment credentials or private authentication tokens.
+- The current text-analysis pipeline does not establish the identity of a message sender.
+- URL text analysis does not automatically prove that a website is safe.
+- Full email-header and attachment inspection is not included in the current release.
+- Detection capabilities depend on the evidence supplied and the configured AI provider.
+
+Always verify financial requests, payment links and account-security warnings through official channels.
+
+---
+
+## Roadmap
+
+Development priorities:
+
+- [x] Next.js web application
+- [x] Supabase authentication
+- [x] AI-based scam analysis
+- [x] Scan history and saved reports
+- [x] Chrome extension foundation
+- [x] Windows executable build
+- [x] Android APK build
+- [ ] Linux AppImage and DEB release
+- [ ] Improved URL and redirect analysis
+- [ ] Threat-intelligence integrations
+- [ ] Email authentication checks (SPF, DKIM and DMARC)
+- [ ] Expanded multilingual detection and evaluation
+- [ ] macOS application (paused)
+- [ ] iOS application (planned)
+
+Roadmap items are not claims of completed functionality.
+
+---
+
+## Project Philosophy
+
+Scams evolve constantly. Scam No More aims to make digital safety easier to understand and accessible across platforms.
+
+**Think Before You Click. Scam No More.**
+
+---
+
+## Disclaimer
+
+Scam No More is an informational security tool. It is not a replacement for professional cybersecurity investigation, antivirus software, financial institutions or official law-enforcement reporting channels.
+
+The project does not guarantee the detection of every scam or malicious activity.
