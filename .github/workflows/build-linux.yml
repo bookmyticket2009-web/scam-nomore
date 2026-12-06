@@ -1,16 +1,23 @@
-﻿name: Build Scam No More for Linux
+﻿
+name: Build Scam No More for Linux
 
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
+    paths:
+      - "src-tauri/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-linux.yml"
 
 permissions:
   contents: read
 
 jobs:
   build-linux:
+    name: Build Linux AppImage and DEB
     runs-on: ubuntu-22.04
 
     steps:
@@ -36,7 +43,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -44,7 +50,7 @@ jobs:
           targets: x86_64-unknown-linux-gnu
 
       - name: Install npm dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build Linux packages
         run: npx tauri build --bundles appimage,deb
