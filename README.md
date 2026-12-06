@@ -1,3 +1,4 @@
+
 # Scam No More
 
 **Think Before You Click. Scam No More.**
@@ -22,7 +23,7 @@ It analyzes submitted content, highlights warning signs, explains potential risk
 - **Saved Reports** — Save important reports for later.
 - **Feedback System** — Submit feedback on detection results.
 - **Chrome Extension** — Analyze selected webpage text.
-- **Cross-Platform Direction** — Web, Windows, Android and planned additional platforms.
+- **Cross-Platform Support** — Web, Windows, Android and Linux.
 
 ## Technology Stack
 
@@ -58,20 +59,17 @@ Visit the official releases page:
 |---|---|---|
 | Windows | `.exe` | Available |
 | Android | `.apk` | Available |
-| Linux | `.AppImage`, `.deb` | Build in progress |
-| macOS | `.dmg` | Paused |
-| iOS | `.ipa` | Planned |
+| Linux | `.AppImage`, `.deb` | Available |
 | Chrome | Extension ZIP | Not yet published |
 
 **Platform notes:**
 
 - The current Windows executable is a standalone application build, not a conventional installer.
 - Android APK availability does not imply Google Play Store publication.
-- Linux packages will be listed once the GitHub Actions build succeeds and the artifacts are published.
-- macOS development is currently paused.
-- iOS distribution requires Apple's supported signing and distribution process.
+- Linux packages are provided for supported x86-64 Linux systems.
+- Chrome extension ZIP distribution is not yet published.
 
-Only use the releases page for published downloads.
+Only use the official releases page for published downloads.
 
 ---
 
@@ -201,20 +199,20 @@ npx tauri android build --apk
 
 ### Linux
 
-Linux AppImage and DEB builds are handled through GitHub Actions.
+Linux AppImage and DEB packages are built through GitHub Actions.
 
-The Linux workflow builds:
+The Linux workflow generates:
 
-- AppImage
+- AppImage package
 - Debian package (`.deb`)
 
-Check the GitHub Actions workflow results before publishing these packages.
+The published packages are available from the official releases page:
 
-### macOS and iOS
+https://scam-nomore.vercel.app/releases
 
-macOS development is currently paused.
+### Chrome Extension
 
-iOS remains a future target. Native iOS distribution requires Apple signing and provisioning.
+The Chrome extension is under development. Its downloadable ZIP package will be published on the releases page when ready.
 
 ---
 
@@ -262,13 +260,13 @@ Development priorities:
 - [x] Chrome extension foundation
 - [x] Windows executable build
 - [x] Android APK build
-- [ ] Linux AppImage and DEB release
+- [x] Linux AppImage build
+- [x] Linux DEB build
 - [ ] Improved URL and redirect analysis
 - [ ] Threat-intelligence integrations
 - [ ] Email authentication checks (SPF, DKIM and DMARC)
 - [ ] Expanded multilingual detection and evaluation
-- [ ] macOS application (paused)
-- [ ] iOS application (planned)
+- [ ] Chrome extension ZIP release
 
 Roadmap items are not claims of completed functionality.
 

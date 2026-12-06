@@ -1,8 +1,6 @@
 ﻿
 import {
-  Apple,
   Chrome,
-  Clock3,
   Download,
   Monitor,
   Package,
@@ -39,28 +37,20 @@ const releases = [
     version: "2.3.0",
     format: "AppImage / DEB",
     href: "",
-    available: false,
+    available: true,
     icon: Terminal,
-  },
-  {
-    id: "macos",
-    name: "macOS",
-    description: "Scam No More for Apple Mac computers.",
-    version: "2.3.0",
-    format: "DMG",
-    href: "",
-    available: false,
-    icon: Apple,
-  },
-  {
-    id: "ios",
-    name: "iOS",
-    description: "Scam No More for iPhone and iPad.",
-    version: "2.3.0",
-    format: "IPA",
-    href: "",
-    available: false,
-    icon: Smartphone,
+    downloads: [
+      {
+        name: "Download AppImage",
+        format: "AppImage",
+        href: "/downloads/linux/Scam-No-More.AppImage",
+      },
+      {
+        name: "Download DEB",
+        format: "DEB",
+        href: "/downloads/linux/Scam-No-More.deb",
+      },
+    ],
   },
   {
     id: "chrome",
@@ -154,7 +144,21 @@ export default function ReleasesPage() {
                   </div>
                 </div>
 
-                {release.available && release.href ? (
+                {release.available && release.downloads ? (
+                  <div className="mt-auto space-y-3">
+                    {release.downloads.map((download) => (
+                      <a
+                        key={download.format}
+                        href={download.href}
+                        download
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-black transition hover:bg-emerald-400"
+                      >
+                        <Download size={18} />
+                        {download.name}
+                      </a>
+                    ))}
+                  </div>
+                ) : release.available && release.href ? (
                   <a
                     href={release.href}
                     download
@@ -169,7 +173,7 @@ export default function ReleasesPage() {
                     disabled
                     className="mt-auto flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-medium text-gray-500"
                   >
-                    <Clock3 size={17} />
+                    <Package size={17} />
                     Not available yet
                   </button>
                 )}
@@ -187,10 +191,9 @@ export default function ReleasesPage() {
             <div>
               <h2 className="text-lg font-semibold">Release information</h2>
               <p className="mt-2 text-sm leading-6 text-gray-400">
-                Scam No More version 2.3.0 focuses on scam detection,
-                security improvements and cross-platform availability.
-                Additional platform releases will be published here when
-                their packages are ready.
+                Scam No More version 2.3.0 includes Windows, Android and Linux
+                application packages. Additional platform releases will be
+                published here when their packages are ready.
               </p>
               <p className="mt-3 text-xs text-gray-500">
                 Only download Scam No More from our official website.
