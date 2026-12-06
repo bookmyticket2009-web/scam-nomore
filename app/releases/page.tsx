@@ -55,11 +55,11 @@ const releases = [
   {
     id: "chrome",
     name: "Chrome Extension",
-    description: "Check suspicious links and websites while browsing.",
+    description: "Check suspicious webpage text and content while browsing.",
     version: "2.3.0",
     format: "ZIP",
-    href: "",
-    available: false,
+    href: "/downloads/chrome/Scam-No-More-Chrome-Extension.zip",
+    available: true,
     icon: Chrome,
   },
 ];
@@ -97,7 +97,8 @@ export default function ReleasesPage() {
           </div>
 
           <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-300">
-            Latest version: <span className="font-semibold text-white">2.3.0</span>
+            Latest version:{" "}
+            <span className="font-semibold text-white">2.3.0</span>
           </div>
         </div>
 
@@ -192,8 +193,8 @@ export default function ReleasesPage() {
               <h2 className="text-lg font-semibold">Release information</h2>
               <p className="mt-2 text-sm leading-6 text-gray-400">
                 Scam No More version 2.3.0 includes Windows, Android and Linux
-                application packages. Additional platform releases will be
-                published here when their packages are ready.
+                application packages, along with the Chrome browser extension.
+                All published downloads are available directly from this page.
               </p>
               <p className="mt-3 text-xs text-gray-500">
                 Only download Scam No More from our official website.

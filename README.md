@@ -22,7 +22,7 @@ It analyzes submitted content, highlights warning signs, explains potential risk
 - **Scan History** — Store and review previous scan reports.
 - **Saved Reports** — Save important reports for later.
 - **Feedback System** — Submit feedback on detection results.
-- **Chrome Extension** — Analyze selected webpage text.
+- **Chrome Extension** — Analyze selected webpage text while browsing.
 - **Cross-Platform Support** — Web, Windows, Android and Linux.
 
 ## Technology Stack
@@ -60,16 +60,35 @@ Visit the official releases page:
 | Windows | `.exe` | Available |
 | Android | `.apk` | Available |
 | Linux | `.AppImage`, `.deb` | Available |
-| Chrome | Extension ZIP | Not yet published |
+| Chrome | Extension ZIP | Available |
 
 **Platform notes:**
 
 - The current Windows executable is a standalone application build, not a conventional installer.
 - Android APK availability does not imply Google Play Store publication.
 - Linux packages are provided for supported x86-64 Linux systems.
-- Chrome extension ZIP distribution is not yet published.
+- The Chrome extension is distributed directly as a ZIP package. It is not currently published on the Chrome Web Store.
 
 Only use the official releases page for published downloads.
+
+---
+
+## Chrome Extension Installation
+
+The Chrome extension can be installed manually without purchasing a Chrome Web Store developer account.
+
+1. Visit https://scam-nomore.vercel.app/releases.
+2. Download the **Chrome Extension ZIP**.
+3. Extract the ZIP file into a folder on your computer.
+4. Open Google Chrome.
+5. Visit `chrome://extensions`.
+6. Enable **Developer mode**.
+7. Click **Load unpacked**.
+8. Select the extracted extension folder containing `manifest.json`.
+
+The extension should now appear in your Chrome extensions list.
+
+**Important:** Keep the extracted folder in its location. Do not delete or move it while using the manually installed extension.
 
 ---
 
@@ -212,7 +231,9 @@ https://scam-nomore.vercel.app/releases
 
 ### Chrome Extension
 
-The Chrome extension is under development. Its downloadable ZIP package will be published on the releases page when ready.
+The Chrome extension is distributed as a ZIP package through the official releases page.
+
+It can be installed manually using Chrome Developer mode and the **Load unpacked** option. Chrome Web Store publication is not required for this installation method.
 
 ---
 
@@ -257,16 +278,16 @@ Development priorities:
 - [x] Supabase authentication
 - [x] AI-based scam analysis
 - [x] Scan history and saved reports
-- [x] Chrome extension foundation
+- [x] Chrome extension
 - [x] Windows executable build
 - [x] Android APK build
 - [x] Linux AppImage build
 - [x] Linux DEB build
+- [x] Chrome extension ZIP distribution
 - [ ] Improved URL and redirect analysis
 - [ ] Threat-intelligence integrations
 - [ ] Email authentication checks (SPF, DKIM and DMARC)
 - [ ] Expanded multilingual detection and evaluation
-- [ ] Chrome extension ZIP release
 
 Roadmap items are not claims of completed functionality.
 
