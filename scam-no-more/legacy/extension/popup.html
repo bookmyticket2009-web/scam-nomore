@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam No More</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <div class="logo">S</div>
+            <div>
+                <h1>SCAM NO MORE</h1>
+                <p>AI SECURITY SCANNER</p>
+            </div>
+            <span class="online">● ONLINE</span>
+        </header>
+
+        <section class="intro">
+            <span>YOUR DIGITAL SAFETY LAYER</span>
+            <h2>Think before<br><em>you click.</em></h2>
+            <p>Check suspicious messages, emails and offers instantly.</p>
+        </section>
+
+        <button id="selectedBtn" class="secondary">
+            Analyze selected text from this tab
+        </button>
+
+        <div class="separator">OR PASTE A MESSAGE</div>
+
+        <textarea id="message"
+            placeholder="Paste suspicious SMS, email or message..."></textarea>
+
+        <button id="analyzeBtn" class="primary">
+            Analyze with AI →
+        </button>
+
+        <div id="loading" class="loading hidden">
+            <span class="spinner"></span>
+            Analyzing suspicious content...
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <section id="result" class="result hidden">
+            <div class="result-heading">
+                <span>THREAT ASSESSMENT</span>
+                <strong id="riskLevel">High Risk</strong>
+            </div>
+
+            <div class="score">
+                <strong id="score">0</strong>
+                <span>/ 100 risk score</span>
+            </div>
+
+            <p id="summary"></p>
+
+            <h3>Warning signs</h3>
+            <ul id="flags"></ul>
+
+            <h3>What you should do</h3>
+            <ul id="actions"></ul>
+
+            <h3>Detected tactics</h3>
+            <ul id="tactics"></ul>
+
+            <button id="copyBtn" class="copy-btn">
+                Copy Full Report ↗
+            </button>
+        </section>
+
+        <footer>SCAM NO MORE · STAY ALERT</footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>

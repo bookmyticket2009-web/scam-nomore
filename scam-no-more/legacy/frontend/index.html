@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Shield — AI Security Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <header class="navbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">S</span>
+            SCAM<span>SHIELD</span>
+        </a>
+        <div class="status">
+            <span class="status-dot"></span>
+            AI ENGINE READY
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="eyebrow">INTELLIGENT THREAT DETECTION</div>
+            <h1>Don't trust it.<br><span>Verify it.</span></h1>
+            <p>Analyze suspicious messages, emails and links with AI-powered threat detection.</p>
+        </section>
+
+        <section class="scanner card">
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">MESSAGE ANALYZER</span>
+                    <h2>What looks suspicious?</h2>
+                </div>
+                <span class="shield-icon">◆</span>
+            </div>
+
+            <textarea id="message" maxlength="10000"
+                placeholder="Paste a suspicious email, SMS, WhatsApp message or other text here..."></textarea>
+
+            <div class="input-footer">
+                <span id="charCount">0 / 10000</span>
+                <button id="analyzeBtn" onclick="analyzeMessage()">
+                    <span>Analyze message</span>
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Scanning message for suspicious patterns...</span>
+            </div>
+        </section>
+
+        <section id="results" class="results hidden">
+            <div class="result-top">
+                <div>
+                    <span class="small-label">ANALYSIS COMPLETE</span>
+                    <h2>Security report</h2>
+                </div>
+                <button class="copy-btn" onclick="copyReport()">Copy report ↗</button>
+            </div>
+
+            <div class="score-card card">
+                <div class="score-ring" id="scoreRing">
+                    <div>
+                        <strong id="score">0</strong>
+                        <span>/ 100</span>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <span class="small-label">THREAT ASSESSMENT</span>
+                    <h2 id="riskLevel">Low Risk</h2>
+                    <p id="verdict">Analysis verdict</p>
+                </div>
+            </div>
+
+            <div class="card report-card">
+                <span class="small-label">AI EXPLANATION</span>
+                <p id="summary"></p>
+            </div>
+
+            <div class="report-grid">
+                <div class="card report-card">
+                    <h3>⚠ Warning signs</h3>
+                    <div id="redFlags"></div>
+                </div>
+
+                <div class="card report-card">
+                    <h3>✓ Recommended actions</h3>
+                    <div id="actions"></div>
+                </div>
+            </div>
+
+            <div class="card report-card">
+                <h3>Detected tactics</h3>
+                <div id="tactics" class="tag-list"></div>
+            </div>
+
+            <p class="disclaimer">
+                AI-generated assessment. Always independently verify suspicious
+                messages, links and sender identities.
+            </p>
+        </section>
+    </main>
+
+    <footer>SCAM SHIELD · STAY ALERT. STAY PROTECTED.</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

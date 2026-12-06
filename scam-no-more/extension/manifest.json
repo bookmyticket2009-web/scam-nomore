@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Scam No More",
+  "version": "2.0.0",
+  "description": "AI-powered scam detection for messages and webpages.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*.vercel.app/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scam No More"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": []
+}

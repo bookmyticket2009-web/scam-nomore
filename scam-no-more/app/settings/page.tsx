@@ -1,0 +1,5 @@
+import {redirect} from "next/navigation";
+import Header from "@/components/Header";
+import SettingsForm from "@/components/SettingsForm";
+import {createClient} from "@/lib/supabase/server";
+export default async function SettingsPage(){const supabase=await createClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");const {data:profile}=await supabase.from("profiles").select("display_name").eq("id",user.id).maybeSingle();const displayName=profile?.display_name||String(user.user_metadata?.display_name||"");return <><Header/><main className="mx-auto max-w-7xl px-5 py-10"><p className="text-xs font-bold tracking-[.18em] text-mint">ACCOUNT</p><h1 className="mt-2 font-display text-3xl font-semibold">Account settings</h1><p className="mb-7 mt-2 text-sm text-slate-400">Manage your profile, email and password.</p><SettingsForm email={user.email||""} initialName={displayName}/><p className="mt-5 text-xs text-slate-500">Signed in as {user.email}. Account deletion is not available in this version; contact support if you need your account removed.</p></main></>}
