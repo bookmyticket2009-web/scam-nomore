@@ -1,7 +1,13 @@
-
+﻿
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("rust")
+}
 val tauriProperties = Properties().apply {
     val propFile = file("tauri.properties")
     if (propFile.exists()) {
@@ -103,3 +109,4 @@ dependencies {
 }
 
 apply(from = file("tauri.build.gradle.kts"))
+
