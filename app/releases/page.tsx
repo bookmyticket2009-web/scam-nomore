@@ -33,7 +33,7 @@ const releases = [
   {
     id: "linux",
     name: "Linux",
-    description: "Linux desktop packages for supported distributions.",
+    description: "Linux desktop packages for supported x86-64 distributions.",
     version: "2.3.0",
     format: "AppImage / DEB",
     href: "",
@@ -43,12 +43,12 @@ const releases = [
       {
         name: "Download AppImage",
         format: "AppImage",
-        href: "/downloads/linux/Scam-No-More.AppImage",
+        href: "/downloads/linux/appimage/Scam%20No%20More_2.3.0_amd64.AppImage",
       },
       {
         name: "Download DEB",
         format: "DEB",
-        href: "/downloads/linux/Scam-No-More.deb",
+        href: "/downloads/linux/deb/Scam%20No%20More_2.3.0_amd64.deb",
       },
     ],
   },
@@ -144,7 +144,7 @@ export default function ReleasesPage() {
                   </div>
                 </div>
 
-                {release.available && release.downloads ? (
+                {release.available && "downloads" in release && release.downloads ? (
                   <div className="mt-auto space-y-3">
                     {release.downloads.map((download) => (
                       <a
