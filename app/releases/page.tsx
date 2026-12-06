@@ -1,180 +1,206 @@
-﻿import {
+﻿
+import {
   Apple,
   Chrome,
+  Clock3,
   Download,
   Monitor,
+  Package,
+  ShieldCheck,
   Smartphone,
   Terminal,
-  ShieldCheck,
-  Clock3,
-  Package,
 } from "lucide-react";
 
-const platforms = [
+const releases = [
   {
+    id: "windows",
     name: "Windows",
-    description: "Windows 10 and 11",
-    formats: "Portable EXE · MSI installer",
+    description: "Run Scam No More on your Windows computer.",
+    version: "2.3.0",
+    format: "EXE",
+    href: "/downloads/windows/Scam-No-More.exe",
+    available: true,
     icon: Monitor,
-    status: "Available",
-    files: [
-      { name: "Download EXE", href: "/downloads/windows/Scam-No-More.exe", available: true },
-      { name: "Download MSI", href: "", available: false },
-    ],
   },
   {
+    id: "android",
     name: "Android",
-    description: "Android smartphones and tablets",
-    formats: "APK",
+    description: "Install Scam No More on your Android smartphone or tablet.",
+    version: "2.3.0",
+    format: "APK",
+    href: "/downloads/android/Scam-No-More.apk",
+    available: true,
     icon: Smartphone,
-    status: "Signing required",
-    files: [
-      { name: "Download APK", href: "", available: false },
-    ],
   },
   {
+    id: "linux",
     name: "Linux",
-    description: "Ubuntu and compatible distributions",
-    formats: "AppImage · DEB",
+    description: "Linux desktop packages for supported distributions.",
+    version: "2.3.0",
+    format: "AppImage / DEB",
+    href: "",
+    available: false,
     icon: Terminal,
-    status: "Coming soon",
-    files: [
-      { name: "Download AppImage", href: "", available: false },
-      { name: "Download DEB", href: "", available: false },
-    ],
   },
   {
+    id: "macos",
     name: "macOS",
-    description: "Apple Mac computers",
-    formats: "DMG",
+    description: "Scam No More for Apple Mac computers.",
+    version: "2.3.0",
+    format: "DMG",
+    href: "",
+    available: false,
     icon: Apple,
-    status: "Coming soon",
-    files: [
-      { name: "Download DMG", href: "", available: false },
-    ],
   },
   {
+    id: "ios",
     name: "iOS",
-    description: "iPhone and iPad",
-    formats: "IPA",
+    description: "Scam No More for iPhone and iPad.",
+    version: "2.3.0",
+    format: "IPA",
+    href: "",
+    available: false,
     icon: Smartphone,
-    status: "Coming soon",
-    files: [
-      { name: "Download IPA", href: "", available: false },
-    ],
   },
   {
+    id: "chrome",
     name: "Chrome Extension",
-    description: "Protect your browsing experience",
-    formats: "ZIP package",
+    description: "Check suspicious links and websites while browsing.",
+    version: "2.3.0",
+    format: "ZIP",
+    href: "",
+    available: false,
     icon: Chrome,
-    status: "Coming soon",
-    files: [
-      { name: "Download Extension", href: "", available: false },
-    ],
   },
 ];
 
 export default function ReleasesPage() {
   return (
-    <main className="min-h-screen bg-[#080d18] px-5 py-16 text-white sm:px-8">
+    <main className="min-h-screen bg-[#080b12] px-5 py-16 text-white sm:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/20">
-            <ShieldCheck size={34} />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-400">
+            <ShieldCheck size={16} />
+            Official Scam No More Downloads
           </div>
 
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-blue-400">
-            Official Downloads
-          </p>
-
-          <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-            Scam No More
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            Download <span className="text-emerald-400">Scam No More</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-400">
-            One protection platform. Every device.
-            Download Scam No More directly from our official website.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-400 sm:text-lg">
+            Stay protected against phishing, fraudulent websites, suspicious
+            messages and digital scams across your devices.
           </p>
 
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-            <Package size={15} />
-            Latest version: 2.3.0
+          <p className="mt-5 text-sm text-gray-500">
+            Think Before You Click. Scam No More.
+          </p>
+        </div>
+
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold">Available releases</h2>
+            <p className="mt-1 text-sm text-gray-400">
+              Choose your platform and download the application.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-300">
+            Latest version: <span className="font-semibold text-white">2.3.0</span>
           </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {platforms.map((platform) => {
-            const Icon = platform.icon;
-            const available = platform.files.some(
-              (file) => file.available && file.href
-            );
+          {releases.map((release) => {
+            const Icon = release.icon;
 
             return (
-              <section
-                key={platform.name}
-                className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-blue-500/60"
+              <article
+                key={release.id}
+                className="flex flex-col rounded-2xl border border-white/10 bg-[#101622] p-6 transition duration-200 hover:border-emerald-500/40 hover:bg-[#131c2a]"
               >
-                <div className="mb-5 flex items-start justify-between">
-                  <div className="rounded-xl bg-blue-500/10 p-3 text-blue-400">
-                    <Icon size={27} />
+                <div className="mb-6 flex items-start justify-between">
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                    <Icon size={25} className="text-emerald-400" />
                   </div>
 
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                      available
-                        ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-slate-800 text-slate-400"
-                    }`}
+                  {release.available ? (
+                    <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+                      Available
+                    </span>
+                  ) : (
+                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-400">
+                      Coming soon
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-xl font-semibold">{release.name}</h3>
+
+                <p className="mt-2 min-h-[48px] text-sm leading-6 text-gray-400">
+                  {release.description}
+                </p>
+
+                <div className="my-6 space-y-3 border-y border-white/10 py-4 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Version</span>
+                    <span className="text-gray-200">{release.version}</span>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Format</span>
+                    <span className="text-gray-200">{release.format}</span>
+                  </div>
+                </div>
+
+                {release.available && release.href ? (
+                  <a
+                    href={release.href}
+                    download
+                    className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-black transition hover:bg-emerald-400"
                   >
-                    {platform.status}
-                  </span>
-                </div>
-
-                <h2 className="text-xl font-bold">{platform.name}</h2>
-                <p className="mt-2 text-sm text-slate-400">
-                  {platform.description}
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  {platform.formats}
-                </p>
-
-                <div className="mt-6 space-y-3">
-                  {platform.files.map((file) => (
-                    <div key={file.name}>
-                      {file.available && file.href ? (
-                        <a
-                          href={file.href}
-                          download
-                          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-500"
-                        >
-                          <Download size={17} />
-                          {file.name}
-                        </a>
-                      ) : (
-                        <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm font-semibold text-slate-500">
-                          <Clock3 size={16} />
-                          {file.name} — Not available yet
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
+                    <Download size={18} />
+                    Download for {release.name}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="mt-auto flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-medium text-gray-500"
+                  >
+                    <Clock3 size={17} />
+                    Not available yet
+                  </button>
+                )}
+              </article>
             );
           })}
         </div>
 
-        <div className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/50 p-6 text-center">
-          <h2 className="text-lg font-bold">Stay protected everywhere.</h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Download only from the official Scam No More website.
-            Always verify the installer before running it.
-          </p>
-        </div>
+        <section className="mt-12 rounded-2xl border border-white/10 bg-[#101622] p-6 sm:p-8">
+          <div className="flex items-start gap-4">
+            <div className="rounded-xl bg-emerald-500/10 p-3">
+              <Package className="text-emerald-400" size={24} />
+            </div>
 
-        <footer className="mt-12 text-center text-xs text-slate-600">
-          © 2026 Scam No More · Think Before You Click.
+            <div>
+              <h2 className="text-lg font-semibold">Release information</h2>
+              <p className="mt-2 text-sm leading-6 text-gray-400">
+                Scam No More version 2.3.0 focuses on scam detection,
+                security improvements and cross-platform availability.
+                Additional platform releases will be published here when
+                their packages are ready.
+              </p>
+              <p className="mt-3 text-xs text-gray-500">
+                Only download Scam No More from our official website.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-12 border-t border-white/10 pt-6 text-center text-sm text-gray-500">
+          © {new Date().getFullYear()} Scam No More. Think Before You Click.
         </footer>
       </div>
     </main>
