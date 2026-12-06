@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Bookmark,
   BookmarkCheck,
@@ -9,42 +9,80 @@ import {
   ThumbsDown,
 } from "lucide-react";
 
+type ReportActionsProps = {
+  scanId: string | null;
+};
+
 export default function ReportActions({
   scanId,
-}: {
-  scanId: string | null;
-}) {
+}: ReportActionsProps) {
   const [saved, setSaved] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState("");
 
-  if (!scanId) return null;
+  const id = scanId;
 
-  // Capture the validated ID for use inside async functions.
-  const id: string = scanId;
-
-  async function toggle() {
-    setBusy(true);
-    setMessage("");
+  const checkSavedStatus = useCallback(async () => {
+    if (!id) {
+      setChecking(false);
+      return;
+    }
 
     try {
       const res = await fetch(
-        saved
+        `/api/reports?scan_id=${encodeURIComponent(id)}`,
+        { cache: "no-store" }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Could not check saved status.");
+      }
+
+      setSaved(Boolean(data.saved));
+    } catch (error) {
+      console.error("Saved status check failed:", error);
+    } finally {
+      setChecking(false);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    checkSavedStatus();
+  }, [checkSavedStatus]);
+
+  if (!id) return null;
+
+  async function toggle() {
+    if (busy || checking) return;
+
+    const previousSaved = saved;
+    const nextSaved = !previousSaved;
+
+    setBusy(true);
+    setMessage("");
+
+    // Optimistic update: update the button immediately.
+    setSaved(nextSaved);
+
+    try {
+      const res = await fetch(
+        previousSaved
           ? `/api/reports?scan_id=${encodeURIComponent(id)}`
           : "/api/reports",
         {
-          method: saved ? "DELETE" : "POST",
+          method: previousSaved ? "DELETE" : "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          ...(saved
+          ...(previousSaved
             ? {}
             : {
-                body: JSON.stringify({
-                  scan_id: id,
-                }),
+                body: JSON.stringify({ scan_id: id }),
               }),
         }
       );
@@ -52,22 +90,33 @@ export default function ReportActions({
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(
-          data.error || "Could not update saved reports."
-        );
+        throw new Error(data.error || "Could not update saved reports.");
       }
 
-      setSaved(!saved);
+      setSaved(Boolean(data.saved));
+
+      // Notify the Saved Reports page to refresh its list.
+      window.dispatchEvent(
+        new CustomEvent("saved-reports-updated", {
+          detail: {
+            scanId: id,
+            saved: Boolean(data.saved),
+            report: data.report ?? null,
+          },
+        })
+      );
+
       setMessage(
-        saved
-          ? "Report removed from saved reports."
-          : "Report saved successfully."
+        data.saved
+          ? "Report saved successfully."
+          : "Report removed from saved reports."
       );
     } catch (error) {
+      // Roll back if the server rejects the operation.
+      setSaved(previousSaved);
+
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Request failed."
+        error instanceof Error ? error.message : "Request failed."
       );
     } finally {
       setBusy(false);
@@ -77,6 +126,8 @@ export default function ReportActions({
   async function sendFeedback(
     value: "correct" | "incorrect"
   ) {
+    if (busy) return;
+
     setBusy(true);
     setMessage("");
 
@@ -105,9 +156,7 @@ export default function ReportActions({
       setMessage("Thanks. Your feedback was saved.");
     } catch (error) {
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Request failed."
+        error instanceof Error ? error.message : "Request failed."
       );
     } finally {
       setBusy(false);
@@ -121,22 +170,29 @@ export default function ReportActions({
           <p className="text-sm font-semibold">
             Keep this report?
           </p>
+
           <p className="mt-1 text-xs text-slate-500">
             Save it to your account for later.
           </p>
         </div>
 
         <button
-          disabled={busy}
+          type="button"
+          disabled={busy || checking}
           onClick={toggle}
-          className="btn-ghost flex items-center gap-2 text-xs"
+          className="btn-ghost flex items-center gap-2 text-xs disabled:opacity-50"
         >
           {saved ? (
             <BookmarkCheck size={15} />
           ) : (
             <Bookmark size={15} />
           )}
-          {saved ? "Saved" : "Save report"}
+
+          {checking
+            ? "Checking..."
+            : saved
+              ? "Saved"
+              : "Save report"}
         </button>
       </div>
 
@@ -147,6 +203,7 @@ export default function ReportActions({
 
         <div className="mt-2 flex gap-2">
           <button
+            type="button"
             disabled={busy}
             onClick={() => sendFeedback("correct")}
             className={`btn-ghost flex items-center gap-2 text-xs ${
@@ -160,6 +217,7 @@ export default function ReportActions({
           </button>
 
           <button
+            type="button"
             disabled={busy}
             onClick={() => sendFeedback("incorrect")}
             className={`btn-ghost flex items-center gap-2 text-xs ${
@@ -183,10 +241,7 @@ export default function ReportActions({
       </div>
 
       {message && (
-        <p
-          className="mt-3 text-xs text-slate-400"
-          role="status"
-        >
+        <p className="mt-3 text-xs text-slate-400" role="status">
           {message}
         </p>
       )}
